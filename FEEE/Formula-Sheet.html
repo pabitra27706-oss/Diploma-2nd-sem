@@ -1,461 +1,1076 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>FEEE Formula Sheet 📱</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: #4a148c;
-            background: linear-gradient(145deg, #311b92 0%, #4a148c 100%);
-            min-height: 100vh;
-            padding: 12px;
-            color: #1a1a1a;
-        }
-        
-        .container {
-            max-width: 480px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.97);
-            border-radius: 28px;
-            padding: 18px 14px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(2px);
-        }
-        
-        h1 {
-            font-size: 26px;
-            text-align: center;
-            color: #ffd54f;
-            background: #2a1b3d;
-            padding: 18px 8px;
-            border-radius: 50px;
-            margin: 0 0 20px 0;
-            letter-spacing: 0.5px;
-            font-weight: 700;
-            word-break: break-word;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            border: 1px solid #ffb74d;
-        }
-        
-        h1 small {
-            display: block;
-            font-size: 14px;
-            color: #ffe082;
-            margin-top: 6px;
-            font-weight: 400;
-        }
-        
-        h2 {
-            font-size: 22px;
-            color: #1a237e;
-            margin: 25px 0 12px 0;
-            padding-left: 8px;
-            border-left: 8px solid #ff6d00;
-            font-weight: 700;
-            background: linear-gradient(to right, #fff3e0, transparent);
-            padding: 8px 0 8px 12px;
-            border-radius: 0 30px 30px 0;
-        }
-        
-        h3 {
-            font-size: 18px;
-            color: #bf360c;
-            margin: 18px 0 8px 8px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        h3::before {
-            content: "⚡";
-            font-size: 20px;
-        }
-        
-        .unit-card {
-            background: white;
-            border-radius: 20px;
-            padding: 16px 12px;
-            margin-bottom: 18px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-            border: 1px solid #e0e0e0;
-        }
-        
-        .formula-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin: 12px 0;
-        }
-        
-        .formula-card {
-            background: #f5f9ff;
-            padding: 14px 12px;
-            border-radius: 18px;
-            border-right: 5px solid #3f51b5;
-            border-bottom: 2px solid #3f51b5;
-            font-size: 16px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        
-        .formula {
-            background: #e8eaf6;
-            padding: 14px 10px;
-            border-radius: 14px;
-            text-align: center;
-            margin: 8px 0;
-            font-size: 18px;
-            border: 1px dashed #283593;
-            overflow-x: auto;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .formula::-webkit-scrollbar {
-            height: 3px;
-        }
-        
-        .formula::-webkit-scrollbar-thumb {
-            background: #3f51b5;
-            border-radius: 10px;
-        }
-        
-        .law {
-            background: #fff8e1;
-            padding: 12px;
-            border-radius: 16px;
-            margin: 12px 0;
-            border-left: 5px solid #ffb300;
-            font-size: 15px;
-        }
-        
-        .note {
-            background: #ffebee;
-            border-left: 5px solid #c62828;
-            padding: 12px;
-            margin: 12px 0;
-            border-radius: 16px;
-            font-size: 15px;
-        }
-        
-        .color-code-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0;
-            font-size: 14px;
-        }
-        
-        .color-code-table td {
-            padding: 10px 4px;
-            border: 1px solid #bdbdbd;
-            text-align: center;
-        }
-        
-        .color-code-table tr td:first-child {
-            font-weight: 600;
-            background: #f5f5f5;
-        }
-        
-        .badge {
-            display: inline-block;
-            background: #ff9800;
-            color: #1a1a1a;
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: 600;
-            margin: 12px 0 4px 0;
-        }
-        
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            padding: 22px 12px;
-            background: linear-gradient(145deg, #283593, #1a237e);
-            color: white;
-            border-radius: 40px 40px 20px 20px;
-            word-break: break-word;
-        }
-        
-        .footer p {
-            margin: 8px 0;
-            font-size: 14px;
-        }
-        
-        .practical-list {
-            background: #e0f2f1;
-            padding: 16px;
-            border-radius: 20px;
-            margin: 15px 0;
-            border: 2px solid #00695c;
-        }
-        
-        .practical-list li {
-            list-style: none;
-            padding: 8px 0;
-            border-bottom: 1px solid #b2dfdb;
-            font-size: 15px;
-        }
-        
-        .practical-list li:before {
-            content: "🔬 ";
-            font-size: 14px;
-        }
-        
-        /* Touch-friendly */
-        .formula-card, .law, .note, button {
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .formula-card:active, .law:active, .note:active {
-            background: #e3f2fd;
-            transform: scale(0.99);
-        }
-        
-        hr {
-            margin: 20px 0;
-            border: 2px solid #ffcc80;
-            border-radius: 5px;
-        }
-        
-        @media (max-width: 350px) {
-            h1 { font-size: 20px; }
-            h2 { font-size: 18px; }
-            .formula { font-size: 15px; white-space: normal; }
-        }
-    </style>
-    <!-- MathJax for formulas (mobile optimized) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-    <script>
-        MathJax.Hub.Config({
-            tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']] },
-            messageStyle: "none",
-            showMathMenu: false,
-            "HTML-CSS": { scale: 90 }
-        });
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FEEE – Formula Sheet</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary:   #0d47a1;
+      --secondary: #1565c0;
+      --accent:    #e3f2fd;
+      --card:      #ffffff;
+      --text:      #1a1a1a;
+      --subtext:   #555555;
+      --border:    #90caf9;
+      --highlight: #ff6f00;
+      --green:     #1b5e20;
+      --purple:    #4a148c;
+      --red:       #b71c1c;
+      --tag-bg:    #fff3e0;
+      --tag-color: #e65100;
+      --radius:    12px;
+      --shadow:    0 2px 12px rgba(0,0,0,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      color: var(--text);
+      padding-bottom: 50px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: #fff;
+      padding: 22px 16px 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+    }
+    header h1 { font-size: 1.16rem; letter-spacing: 0.3px; }
+    header p  { font-size: 0.75rem; opacity: 0.88; margin-top: 4px; }
+
+    /* ── QUICK NAV ── */
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: var(--secondary);
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 0 0 auto;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.30);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: 0.69rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.32); }
+
+    /* ── MAIN ── */
+    main { padding: 14px 12px; max-width: 900px; margin: 0 auto; }
+
+    /* ── UNIT CARD ── */
+    .unit {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .unit-header {
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .unit-header.blue   { background: linear-gradient(90deg,#0d47a1,#1976d2); }
+    .unit-header.green  { background: linear-gradient(90deg,#1b5e20,#388e3c); }
+    .unit-header.purple { background: linear-gradient(90deg,#4a148c,#7b1fa2); }
+    .unit-header.red    { background: linear-gradient(90deg,#b71c1c,#d32f2f); }
+    .unit-header.orange { background: linear-gradient(90deg,#e65100,#f57c00); }
+
+    .unit-number {
+      background: var(--highlight);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.70rem;
+      border-radius: 6px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .unit-title { font-size: 0.92rem; font-weight: 600; }
+
+    /* ── SECTION ── */
+    .section { padding: 13px 13px 8px; border-bottom: 1px solid var(--border); }
+    .section:last-child { border-bottom: none; }
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title::before {
+      content:'';
+      width:4px; height:15px;
+      background: var(--highlight);
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ── FORMULA ITEMS ── */
+    .formula-list { display:flex; flex-direction:column; gap:8px; margin-bottom:6px; }
+
+    .formula-item {
+      background: var(--accent);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .formula-item.green  { background:#e8f5e9; border-color:#c8e6c9; border-left-color:var(--green);  }
+    .formula-item.purple { background:#f3e5f5; border-color:#e1bee7; border-left-color:var(--purple); }
+    .formula-item.red    { background:#ffebee; border-color:#ffcdd2; border-left-color:var(--red);    }
+    .formula-item.orange { background:#fff3e0; border-color:#ffe0b2; border-left-color:#e65100;       }
+
+    .formula-label {
+      font-size: 0.70rem;
+      color: var(--subtext);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .formula-math { font-size: 0.92rem; overflow-x: auto; line-height:1.8; }
+    .formula-note {
+      font-size: 0.67rem;
+      color: #666;
+      margin-top: 5px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .tag {
+      display:inline-block;
+      background:var(--tag-bg);
+      color:var(--tag-color);
+      font-size:0.63rem;
+      font-weight:600;
+      border-radius:10px;
+      padding:2px 8px;
+      margin-top:5px;
+    }
+
+    /* ── NOTE BOX ── */
+    .note-box {
+      background:#fff8e1;
+      border:1px solid #ffe082;
+      border-left:4px solid #f57f17;
+      border-radius:8px;
+      padding:9px 12px;
+      font-size:0.77rem;
+      line-height:1.7;
+      margin-bottom:8px;
+    }
+    .note-box strong { color:#e65100; }
+
+    /* ── TABLE ── */
+    .gen-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.74rem;
+      margin:6px 0 8px;
+    }
+    .gen-table th {
+      padding:8px 10px;
+      text-align:left;
+      color:#fff;
+      background: var(--primary);
+    }
+    .gen-table th.green  { background: var(--green);  }
+    .gen-table th.purple { background: var(--purple); }
+    .gen-table th.orange { background: #e65100;       }
+
+    .gen-table td {
+      padding:7px 10px;
+      border-bottom:1px solid #ddd;
+      vertical-align:top;
+    }
+    .gen-table tr:nth-child(even) td { background:#f9f9f9; }
+    .gen-table tr:last-child td      { border-bottom:none; }
+
+    /* ── QUICK REF ── */
+    .ref-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.74rem;
+      margin:6px 0;
+    }
+    .ref-table th {
+      background: var(--highlight);
+      color:#fff;
+      padding:8px 10px;
+      text-align:left;
+    }
+    .ref-table td {
+      padding:7px 10px;
+      border-bottom:1px solid #ffe0b2;
+      vertical-align:top;
+    }
+    .ref-table tr:nth-child(even) td { background:#fff3e0; }
+    .ref-table tr:last-child td      { border-bottom:none; }
+    .ref-table .topic-cell { font-weight:700; color:var(--purple); white-space:nowrap; }
+
+    /* ── SCROLL TOP ── */
+    .top-btn {
+      position:fixed;
+      bottom:20px; right:16px;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:50%;
+      width:42px; height:42px;
+      font-size:1.2rem;
+      cursor:pointer;
+      box-shadow:0 3px 10px rgba(0,0,0,0.25);
+      z-index:200;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align:center;
+      font-size:0.70rem;
+      color:#888;
+      padding:18px 14px 8px;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>⚡ FEEE FORMULA SHEET ⚡<small>100% Syllabus Covered (All Units 1-7)</small></h1>
 
-        <!-- Unit 1 -->
-        <h2>UNIT 1: Electrical Components</h2>
-        <div class="unit-card">
-            <div class="badge">🎨 Resistor Color Code</div>
-            <table class="color-code-table">
-                <tr><td>Black</td><td>0</td><td>Brown</td><td>1</td></tr>
-                <tr><td>Red</td><td>2</td><td>Orange</td><td>3</td></tr>
-                <tr><td>Yellow</td><td>4</td><td>Green</td><td>5</td></tr>
-                <tr><td>Blue</td><td>6</td><td>Violet</td><td>7</td></tr>
-                <tr><td>Gray</td><td>8</td><td>White</td><td>9</td></tr>
-                <tr><td>Gold</td><td>±5%</td><td>Silver</td><td>±10%</td></tr>
-            </table>
-            <div class="formula">$$R = (D1×10 + D2) × Multiplier$$</div>
-            
-            <div class="badge">🔄 Source Transformation</div>
-            <div class="formula-grid">
-                <div class="formula-card">V → I: $$I = V/R$$ (R same)</div>
-                <div class="formula-card">I → V: $$V = I × R$$ (R same)</div>
-            </div>
-        </div>
+<!-- HEADER -->
+<header>
+  <h1>⚡ FEEE – Complete Formula Sheet</h1>
+  <p>Fundamentals of Electrical &amp; Electronics Engineering | All Units</p>
+</header>
 
-        <!-- Unit 2 -->
-        <h2>UNIT 2: Electric & Magnetic Circuits</h2>
-        <div class="unit-card">
-            <div class="badge">⚡ Basic Electrical</div>
-            <div class="formula-grid">
-                <div class="formula-card">$$V = W/Q$$</div>
-                <div class="formula-card">$$I = Q/t$$</div>
-                <div class="formula-card">$$P = VI = I^2R = V^2/R$$</div>
-                <div class="formula-card">$$E = P × t = VIt$$</div>
-            </div>
+<!-- QUICK NAV -->
+<nav class="nav-scroll">
+  <a class="nav-btn" href="#unit1">Unit 1</a>
+  <a class="nav-btn" href="#unit2">Unit 2</a>
+  <a class="nav-btn" href="#unit3">Unit 3</a>
+  <a class="nav-btn" href="#unit4">Unit 4</a>
+  <a class="nav-btn" href="#unit5">Unit 5</a>
+  <a class="nav-btn" href="#unit6">Unit 6</a>
+  <a class="nav-btn" href="#unit7">Unit 7</a>
+  <a class="nav-btn" href="#quickref">Quick Ref</a>
+</nav>
 
-            <div class="badge">🧲 Magnetic Circuits</div>
-            <div class="formula-grid">
-                <div class="formula-card">MMF: $$F = NI$$ (At)</div>
-                <div class="formula-card">H: $$H = NI/l$$ (A/m)</div>
-                <div class="formula-card">Flux: $$\phi = B×A$$ (Wb)</div>
-                <div class="formula-card">B: $$B = \phi/A = \mu H$$ (T)</div>
-                <div class="formula-card">μ: $$\mu = \mu_0 \mu_r$$</div>
-                <div class="formula-card">Reluctance: $$S = l/(\mu A) = F/\phi$$</div>
-            </div>
+<main>
 
-            <div class="badge">📉 Losses</div>
-            <div class="formula-grid">
-                <div class="formula-card">Hysteresis: $$P_h = K_h f B_m^n$$</div>
-                <div class="formula-card">Eddy: $$P_e = K_e f^2 B_m^2$$</div>
-            </div>
+<!-- ══════════════════════════════════════
+     UNIT 1
+══════════════════════════════════════ -->
+<div class="unit" id="unit1">
+  <div class="unit-header blue">
+    <span class="unit-number">UNIT 1</span>
+    <span class="unit-title">Overview of Electrical Components</span>
+  </div>
 
-            <div class="badge">⚡ EMI</div>
-            <div class="formula-grid">
-                <div class="formula-card">Faraday: $$e = -N d\phi/dt$$</div>
-                <div class="formula-card">L: $$L = N\phi/I$$</div>
-                <div class="formula-card">M: $$M = k\sqrt{L_1L_2}$$</div>
-                <div class="formula-card">Energy: $$E = \frac12 LI^2$$</div>
-            </div>
+  <div class="section">
+    <div class="section-title">Source Transformation</div>
 
-            <div class="law"><b>Fleming's Left (Motor):</b> Thumb = Force, Index = Field, Middle = Current</div>
-            <div class="law"><b>Fleming's Right (Generator):</b> Thumb = Motion, Index = Field, Middle = Current</div>
-        </div>
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th>Conversion</th>
+          <th>Formula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Voltage Source → Current Source</strong></td>
+          <td>\(I = \dfrac{V}{R_s}\), &nbsp; \(R_p = R_s\)</td>
+        </tr>
+        <tr>
+          <td><strong>Current Source → Voltage Source</strong></td>
+          <td>\(V = I \times R_p\), &nbsp; \(R_s = R_p\)</td>
+        </tr>
+      </tbody>
+    </table>
 
-        <!-- Unit 3 -->
-        <h2>UNIT 3: AC Circuits</h2>
-        <div class="unit-card">
-            <div class="badge">📊 AC Fundamentals</div>
-            <div class="formula-grid">
-                <div class="formula-card">$$\omega = 2\pi f$$</div>
-                <div class="formula-card">$$T = 1/f$$</div>
-                <div class="formula-card">$$V_{avg} = 0.637 V_m$$</div>
-                <div class="formula-card">$$V_{rms} = 0.707 V_m$$</div>
-                <div class="formula-card">Form Factor = 1.11</div>
-                <div class="formula-card">Peak Factor = 1.414</div>
-            </div>
-
-            <div class="badge">🔮 Phasor Forms</div>
-            <div class="formula-grid">
-                <div class="formula-card">Exponential: $$V = V_m e^{j\theta}$$</div>
-                <div class="formula-card">Polar: $$V = V_m \angle \theta$$</div>
-            </div>
-
-            <div class="badge">💡 Pure Elements</div>
-            <div class="formula-grid">
-                <div class="formula-card">R: $$V=IR$$, φ=0°</div>
-                <div class="formula-card">L: $$V=IX_L$$, φ=+90°</div>
-                <div class="formula-card">C: $$V=IX_C$$, φ=-90°</div>
-            </div>
-
-            <div class="badge">🔧 Reactance</div>
-            <div class="formula-grid">
-                <div class="formula-card">$$X_L = 2\pi f L = \omega L$$</div>
-                <div class="formula-card">$$X_C = 1/(2\pi f C) = 1/(\omega C)$$</div>
-            </div>
-
-            <div class="badge">📐 Impedance (Z)</div>
-            <div class="formula-grid">
-                <div class="formula-card">R-L: $$Z = \sqrt{R^2 + X_L^2}$$</div>
-                <div class="formula-card">R-C: $$Z = \sqrt{R^2 + X_C^2}$$</div>
-                <div class="formula-card">R-L-C: $$Z = \sqrt{R^2 + (X_L - X_C)^2}$$</div>
-            </div>
-
-            <div class="badge">⚡ Power</div>
-            <div class="formula-grid">
-                <div class="formula-card">Active: $$P = VI\cos\phi$$ (W)</div>
-                <div class="formula-card">Reactive: $$Q = VI\sin\phi$$ (VAR)</div>
-                <div class="formula-card">Apparent: $$S = VI$$ (VA)</div>
-                <div class="formula-card">PF = cos φ = P/S</div>
-            </div>
-
-            <div class="badge">🔺 Star-Delta</div>
-            <div class="formula-grid">
-                <div class="formula-card">Star: $$V_L = \sqrt{3}V_{ph},\ I_L = I_{ph}$$</div>
-                <div class="formula-card">Delta: $$V_L = V_{ph},\ I_L = \sqrt{3}I_{ph}$$</div>
-            </div>
-        </div>
-
-        <!-- Unit 4 -->
-        <h2>UNIT 4: Transformer & Machines</h2>
-        <div class="unit-card">
-            <div class="badge">🔧 Transformer</div>
-            <div class="formula-grid">
-                <div class="formula-card">EMF: $$E = 4.44f\phi_m N$$</div>
-                <div class="formula-card">Turn Ratio K = N₂/N₁ = E₂/E₁</div>
-                <div class="formula-card">Current: $$I₂/I₁ = N₁/N₂ = 1/K$$</div>
-            </div>
-            <div class="note">Auto Transformer: K = N₂/N₁</div>
-        </div>
-
-        <!-- Unit 5 -->
-        <h2>UNIT 5: Semiconductor Devices</h2>
-        <div class="unit-card">
-            <div class="badge">🔬 Diode</div>
-            <div class="formula-card">$$I = I_s(e^{V/ηV_T} - 1)$$</div>
-            <div class="formula-card">V_T ≈ 26mV at 25°C</div>
-
-            <div class="badge">🔍 Transistor (CE)</div>
-            <div class="formula-grid">
-                <div class="formula-card">β = I_C/I_B</div>
-                <div class="formula-card">I_E = I_B + I_C</div>
-                <div class="formula-card">β = α/(1-α)</div>
-            </div>
-        </div>
-
-        <!-- Unit 6 -->
-        <h2>UNIT 6: Op-Amp</h2>
-        <div class="unit-card">
-            <div class="badge">🔺 Configurations</div>
-            <div class="formula-grid">
-                <div class="formula-card">Inverting: $$A_v = -R_f/R_{in}$$</div>
-                <div class="formula-card">Non-inverting: $$A_v = 1 + R_f/R_{in}$$</div>
-                <div class="formula-card">Follower: A_v = 1</div>
-                <div class="formula-card">Adder: $$V_{out} = -(R_f/R_1 V_1 + R_f/R_2 V_2)$$</div>
-                <div class="formula-card">Integrator: $$V_{out} = -\frac{1}{RC}\int V_{in} dt$$</div>
-                <div class="formula-card">Differentiator: $$V_{out} = -RC\frac{dV_{in}}{dt}$$</div>
-            </div>
-        </div>
-
-        <!-- Unit 7 -->
-        <h2>UNIT 7: Digital Electronics</h2>
-        <div class="unit-card">
-            <div class="badge">🔢 Boolean Laws</div>
-            <div class="formula-grid">
-                <div class="formula-card">A+0=A, A·1=A</div>
-                <div class="formula-card">A+1=1, A·0=0</div>
-                <div class="formula-card">A+A=A, A·A=A</div>
-                <div class="formula-card">A+Ā=1, A·Ā=0</div>
-            </div>
-
-            <div class="badge">🔄 De-Morgan</div>
-            <div class="formula-grid">
-                <div class="formula-card">$$\overline{A+B} = \overline{A}·\overline{B}$$</div>
-                <div class="formula-card">$$\overline{A·B} = \overline{A}+\overline{B}$$</div>
-            </div>
-
-            <div class="badge">🎯 Flip Flops</div>
-            <div class="formula-grid">
-                <div class="formula-card">SR: Q_{n+1} = S + \overline{R}Q_n</div>
-                <div class="formula-card">JK: Q_{n+1} = J\overline{Q_n} + \overline{K}Q_n</div>
-                <div class="formula-card">D: Q_{n+1} = D</div>
-                <div class="formula-card">T: Q_{n+1} = T ⊕ Q_n</div>
-            </div>
-        </div>
-
-        <hr>
-
-        <!-- Practicals -->
-        <h2>🧪 LAB PRACTICALS (13)</h2>
-        <div class="practical-list">
-            <li>BH Curve & Permeability</li>
-            <li>1-Phase Power Measurement</li>
-            <li>Phase Diff using CRO</li>
-            <li>R-L Series Circuit</li>
-            <li>Transformer & Motor Parts</li>
-            <li>Transformer Ratio</li>
-            <li>Active & Passive Components</li>
-            <li>Multimeter & Color Code</li>
-            <li>LCR-Q Meter</li>
-            <li>PN Junction Diode V-I</li>
-            <li>Transistor Gain (CE)</li>
-            <li>Op-Amp Applications</li>
-            <li>Logic Gates & De-Morgan</li>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p style="font-size: 18px; font-weight: bold;">📘 100% SYLLABUS COVERED</p>
-            <p>Units 1-7 | All Formulas | 13 Practicals</p>
-            <p style="font-size: 12px; opacity: 0.9;">⚡ Phone Optimized | Tap to focus ⚡</p>
-        </div>
+    <div class="note-box">
+      <strong>Note:</strong> \(R_s\) = series resistance, \(R_p\) = parallel resistance
     </div>
+  </div>
+</div><!-- /unit1 -->
+
+
+<!-- ══════════════════════════════════════
+     UNIT 2
+══════════════════════════════════════ -->
+<div class="unit" id="unit2">
+  <div class="unit-header green">
+    <span class="unit-number">UNIT 2</span>
+    <span class="unit-title">Electric and Magnetic Circuits</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Magnetic Circuit Formulas</div>
+    <div class="formula-list">
+
+      <div class="formula-item green">
+        <div class="formula-label">Magnetomotive Force (MMF)</div>
+        <div class="formula-math">
+          \(\text{MMF} = N \times I \quad \text{(Ampere-turns, AT)}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item green">
+        <div class="formula-label">Reluctance (\(\mathcal{R}\))</div>
+        <div class="formula-math">
+          \(\mathcal{R} = \dfrac{\text{MMF}}{\phi} = \dfrac{NI}{\phi} \quad \text{(AT/Wb)}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item green">
+        <div class="formula-label">Flux Density (B)</div>
+        <div class="formula-math">
+          \(B = \dfrac{\phi}{A} \quad \text{(Tesla, T)}\)
+        </div>
+        <div class="formula-note">φ = flux (Weber), A = cross-sectional area (m²)</div>
+      </div>
+
+      <div class="formula-item green">
+        <div class="formula-label">Faraday's Law of Electromagnetic Induction</div>
+        <div class="formula-math">
+          \(e = -N\dfrac{d\phi}{dt}\)<br><br>
+          For constant rate: &nbsp; \(e = N\dfrac{\Delta\phi}{\Delta t}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item green">
+        <div class="formula-label">Self-Inductance (L)</div>
+        <div class="formula-math">
+          \(L = \dfrac{N\phi}{I} \quad \text{(Henry, H)}\)<br><br>
+          Also: &nbsp; \(e = -L\dfrac{di}{dt}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item green">
+        <div class="formula-label">Mutual Inductance (M)</div>
+        <div class="formula-math">
+          \(M = \dfrac{N_2\phi_{21}}{I_1} = \dfrac{N_1\phi_{12}}{I_2}\)
+        </div>
+      </div>
+
+      <div class="formula-item green">
+        <div class="formula-label">Energy Stored in Magnetic Field</div>
+        <div class="formula-math">
+          \(E = \dfrac{1}{2}LI^2 \quad \text{(Joules)}\)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Analogy: Electric ↔ Magnetic Circuits</div>
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th class="green">Electric Circuit</th>
+          <th class="green">Magnetic Circuit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>EMF (V)</td><td>MMF (AT)</td></tr>
+        <tr><td>Current (I)</td><td>Flux (φ)</td></tr>
+        <tr><td>Resistance (R)</td><td>Reluctance (ℛ)</td></tr>
+        <tr><td>Conductivity</td><td>Permeability (μ)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div><!-- /unit2 -->
+
+
+<!-- ══════════════════════════════════════
+     UNIT 3
+══════════════════════════════════════ -->
+<div class="unit" id="unit3">
+  <div class="unit-header blue">
+    <span class="unit-number">UNIT 3</span>
+    <span class="unit-title">A.C. Circuits</span>
+  </div>
+
+  <!-- Basic AC -->
+  <div class="section">
+    <div class="section-title">Basic AC Quantities</div>
+    <div class="formula-list">
+
+      <div class="formula-item">
+        <div class="formula-label">Angular Frequency</div>
+        <div class="formula-math">\(\omega = 2\pi f \quad \text{(rad/s)}\)</div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Time Period &amp; Frequency</div>
+        <div class="formula-math">\(T = \dfrac{1}{f} \quad \text{(seconds)}\)</div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">RMS Value (Sinusoidal)</div>
+        <div class="formula-math">
+          \(V_{rms} = \dfrac{V_m}{\sqrt{2}} \approx 0.707\,V_m\)<br><br>
+          \(I_{rms} = \dfrac{I_m}{\sqrt{2}}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Average Value (Sinusoidal)</div>
+        <div class="formula-math">
+          \(V_{avg} = \dfrac{2V_m}{\pi} \approx 0.637\,V_m\)<br><br>
+          \(I_{avg} = \dfrac{2I_m}{\pi}\)
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Form Factor &amp; Peak Factor</div>
+        <div class="formula-math">
+          \(\text{Form Factor} = \dfrac{V_{rms}}{V_{avg}} \approx 1.11\)<br><br>
+          \(\text{Peak Factor} = \dfrac{V_m}{V_{rms}} \approx 1.414\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Reactance & Impedance -->
+  <div class="section">
+    <div class="section-title">Reactance &amp; Impedance</div>
+    <div class="formula-list">
+
+      <div class="formula-item">
+        <div class="formula-label">Inductive Reactance</div>
+        <div class="formula-math">
+          \(X_L = \omega L = 2\pi f L \quad \text{(Ω)}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Capacitive Reactance</div>
+        <div class="formula-math">
+          \(X_C = \dfrac{1}{\omega C} = \dfrac{1}{2\pi f C} \quad \text{(Ω)}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Impedance – Series RLC</div>
+        <div class="formula-math">
+          \(Z = \sqrt{R^2 + (X_L - X_C)^2} \quad \text{(Ω)}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Ohm's Law for AC</div>
+        <div class="formula-math">\(I = \dfrac{V}{Z}\)</div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Phase Angle (φ)</div>
+        <div class="formula-math">
+          \(\tan\phi = \dfrac{X_L - X_C}{R}\)
+        </div>
+        <div class="formula-note">
+          If \(X_L > X_C\): φ positive → Lagging PF<br>
+          If \(X_C > X_L\): φ negative → Leading PF<br>
+          If \(X_L = X_C\): φ = 0 → Unity PF (Resonance)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">Power Factor</div>
+        <div class="formula-math">
+          \(\text{PF} = \cos\phi = \dfrac{R}{Z}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Power -->
+  <div class="section">
+    <div class="section-title">Power in AC Circuits</div>
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th>Power Type</th>
+          <th>Formula</th>
+          <th>Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Real (Active) Power</strong></td>
+          <td>\(P = VI\cos\phi = I^2 R\)</td>
+          <td>Watt (W)</td>
+        </tr>
+        <tr>
+          <td><strong>Reactive Power</strong></td>
+          <td>\(Q = VI\sin\phi = I^2 X\)</td>
+          <td>VAR</td>
+        </tr>
+        <tr>
+          <td><strong>Apparent Power</strong></td>
+          <td>\(S = VI = I^2 Z\)</td>
+          <td>VA</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-list" style="margin-top:8px;">
+      <div class="formula-item orange">
+        <div class="formula-label">Power Triangle</div>
+        <div class="formula-math">\(S^2 = P^2 + Q^2\)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- V-I Relations -->
+  <div class="section">
+    <div class="section-title">Voltage-Current in Pure Components</div>
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>V-I Relation</th>
+          <th>Phase</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Resistor (R)</strong></td>
+          <td>\(V_R = IR\)</td>
+          <td>In phase</td>
+        </tr>
+        <tr>
+          <td><strong>Inductor (L)</strong></td>
+          <td>\(V_L = IX_L\)</td>
+          <td>Current lags by 90°</td>
+        </tr>
+        <tr>
+          <td><strong>Capacitor (C)</strong></td>
+          <td>\(V_C = IX_C\)</td>
+          <td>Current leads by 90°</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Series Circuits -->
+  <div class="section">
+    <div class="section-title">Series Circuits</div>
+    <div class="formula-list">
+
+      <div class="formula-item">
+        <div class="formula-label">RL Series Circuit</div>
+        <div class="formula-math">
+          \(V = \sqrt{V_R^2 + V_L^2}\)<br><br>
+          \(\tan\phi = \dfrac{V_L}{V_R} = \dfrac{X_L}{R}\) (lagging)
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">RC Series Circuit</div>
+        <div class="formula-math">
+          \(V = \sqrt{V_R^2 + V_C^2}\)<br><br>
+          \(\tan\phi = \dfrac{V_C}{V_R} = \dfrac{X_C}{R}\) (leading)
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">RLC Series Circuit</div>
+        <div class="formula-math">
+          \(V = \sqrt{V_R^2 + (V_L - V_C)^2}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Star-Delta -->
+  <div class="section">
+    <div class="section-title">Star (Y) ↔ Delta (Δ) Conversion</div>
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th>Star → Delta</th>
+          <th>Delta → Star</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(R_{12} = R_1 + R_2 + \dfrac{R_1R_2}{R_3}\)</td>
+          <td>\(R_1 = \dfrac{R_{12}R_{31}}{R_{12}+R_{23}+R_{31}}\)</td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align:center;"><em>Use cyclic permutations for other values</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>For balanced networks:</strong><br>
+      \(R_Y = \dfrac{R_Δ}{3}\), &nbsp; \(R_Δ = 3R_Y\)
+    </div>
+  </div>
+
+</div><!-- /unit3 -->
+
+
+<!-- ══════════════════════════════════════
+     UNIT 4
+══════════════════════════════════════ -->
+<div class="unit" id="unit4">
+  <div class="unit-header purple">
+    <span class="unit-number">UNIT 4</span>
+    <span class="unit-title">Transformer and Machines</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Transformer Formulas</div>
+    <div class="formula-list">
+
+      <div class="formula-item purple">
+        <div class="formula-label">Transformer EMF Equation</div>
+        <div class="formula-math">
+          \(E_1 = 4.44\,f\,\phi_m\,N_1\)<br><br>
+          \(E_2 = 4.44\,f\,\phi_m\,N_2\)
+        </div>
+        <div class="formula-note">φ<sub>m</sub> = maximum flux (Weber), f = frequency (Hz)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item purple">
+        <div class="formula-label">Transformation Ratio (K)</div>
+        <div class="formula-math">
+          \(K = \dfrac{E_2}{E_1} = \dfrac{V_2}{V_1} = \dfrac{N_2}{N_1} = \dfrac{I_1}{I_2}\)
+        </div>
+        <div class="formula-note">
+          Step-down: K &lt; 1 &nbsp;|&nbsp; Step-up: K &gt; 1
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item purple">
+        <div class="formula-label">Full Load Currents</div>
+        <div class="formula-math">
+          \(I_1 = \dfrac{\text{KVA} \times 1000}{V_1} \quad \text{(A)}\)<br><br>
+          \(I_2 = \dfrac{\text{KVA} \times 1000}{V_2} \quad \text{(A)}\)
+        </div>
+      </div>
+
+      <div class="formula-item purple">
+        <div class="formula-label">Turns Ratio</div>
+        <div class="formula-math">
+          \(\dfrac{N_1}{N_2} = \dfrac{V_1}{V_2} = \dfrac{I_2}{I_1}\)
+        </div>
+      </div>
+
+      <div class="formula-item purple">
+        <div class="formula-label">Transformer Efficiency</div>
+        <div class="formula-math">
+          \(\eta = \dfrac{\text{Output Power}}{\text{Input Power}} \times 100\%
+            = \dfrac{V_2I_2\cos\phi_2}{V_1I_1\cos\phi_1} \times 100\%\)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">DC Motor</div>
+    <div class="formula-list">
+
+      <div class="formula-item purple">
+        <div class="formula-label">DC Motor Speed Equation</div>
+        <div class="formula-math">
+          \(N \propto \dfrac{E_b}{\phi} \quad \text{or} \quad N = \dfrac{V - I_aR_a}{k\phi}\)
+        </div>
+      </div>
+
+      <div class="formula-item purple">
+        <div class="formula-label">Back EMF</div>
+        <div class="formula-math">\(E_b = V - I_aR_a\)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit4 -->
+
+
+<!-- ══════════════════════════════════════
+     UNIT 5
+══════════════════════════════════════ -->
+<div class="unit" id="unit5">
+  <div class="unit-header red">
+    <span class="unit-number">UNIT 5</span>
+    <span class="unit-title">Semiconductor Devices</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">PN Junction Diode</div>
+    <div class="formula-list">
+
+      <div class="formula-item red">
+        <div class="formula-label">Diode Current Equation</div>
+        <div class="formula-math">
+          \(I = I_s\!\left(e^{\,V/\eta V_T} - 1\right)\)
+        </div>
+        <div class="formula-note">
+          I<sub>s</sub> = reverse saturation current &nbsp;|&nbsp;
+          V<sub>T</sub> ≈ 26 mV (room temp) &nbsp;|&nbsp;
+          η = 1 (Ge), 2 (Si)
+        </div>
+      </div>
+
+      <div class="formula-item red">
+        <div class="formula-label">Cut-in (Knee) Voltage</div>
+        <div class="formula-math">
+          Silicon (Si): <strong>0.7 V</strong><br>
+          Germanium (Ge): <strong>0.3 V</strong>
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">BJT (Bipolar Junction Transistor)</div>
+    <div class="formula-list">
+
+      <div class="formula-item red">
+        <div class="formula-label">Current Relations</div>
+        <div class="formula-math">
+          \(I_E = I_B + I_C\)
+        </div>
+      </div>
+
+      <div class="formula-item red">
+        <div class="formula-label">Current Gain (β)</div>
+        <div class="formula-math">
+          \(I_C = \beta I_B\)<br><br>
+          \(\beta = \dfrac{I_C}{I_B}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item red">
+        <div class="formula-label">Common Base Gain (α)</div>
+        <div class="formula-math">
+          \(\alpha = \dfrac{I_C}{I_E}\)
+        </div>
+      </div>
+
+      <div class="formula-item red">
+        <div class="formula-label">Relation between α and β</div>
+        <div class="formula-math">
+          \(\beta = \dfrac{\alpha}{1-\alpha}\)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit5 -->
+
+
+<!-- ══════════════════════════════════════
+     UNIT 6
+══════════════════════════════════════ -->
+<div class="unit" id="unit6">
+  <div class="unit-header orange">
+    <span class="unit-number">UNIT 6</span>
+    <span class="unit-title">Analog Circuits (Op-Amp)</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Ideal Op-Amp Characteristics</div>
+    <div class="note-box" style="background:#fff3e0; border-color:#ffe0b2; border-left-color:#e65100;">
+      <strong>Ideal Op-Amp:</strong><br>
+      • Open loop gain A<sub>OL</sub> = ∞<br>
+      • Input impedance Z<sub>in</sub> = ∞<br>
+      • Output impedance Z<sub>out</sub> = 0<br>
+      • Bandwidth = ∞<br>
+      • CMRR = ∞
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Op-Amp Configurations</div>
+    <div class="formula-list">
+
+      <div class="formula-item orange">
+        <div class="formula-label">Inverting Amplifier</div>
+        <div class="formula-math">
+          \(V_{out} = -\dfrac{R_f}{R_{in}} V_{in}\)<br><br>
+          \(\text{Gain} = -\dfrac{R_f}{R_{in}}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item orange">
+        <div class="formula-label">Non-Inverting Amplifier</div>
+        <div class="formula-math">
+          \(V_{out} = \left(1 + \dfrac{R_f}{R_{in}}\right) V_{in}\)<br><br>
+          \(\text{Gain} = 1 + \dfrac{R_f}{R_{in}}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item orange">
+        <div class="formula-label">Voltage Follower (Buffer)</div>
+        <div class="formula-math">
+          \(V_{out} = V_{in} \quad \text{(Gain = 1)}\)
+        </div>
+      </div>
+
+      <div class="formula-item orange">
+        <div class="formula-label">Summing Amplifier (Inverting Adder)</div>
+        <div class="formula-math">
+          \(V_{out} = -\left(\dfrac{R_f}{R_1}V_1 + \dfrac{R_f}{R_2}V_2 + \cdots\right)\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item orange">
+        <div class="formula-label">Differential Amplifier</div>
+        <div class="formula-math">
+          \(V_{out} = \dfrac{R_f}{R_{in}}(V_2 - V_1)\)
+        </div>
+        <div class="formula-note">If equal resistors are used</div>
+      </div>
+
+      <div class="formula-item orange">
+        <div class="formula-label">Integrator</div>
+        <div class="formula-math">
+          \(V_{out}(t) = -\dfrac{1}{RC}\int V_{in}(t)\,dt\)
+        </div>
+      </div>
+
+      <div class="formula-item orange">
+        <div class="formula-label">Differentiator</div>
+        <div class="formula-math">
+          \(V_{out}(t) = -RC\,\dfrac{dV_{in}}{dt}\)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit6 -->
+
+
+<!-- ══════════════════════════════════════
+     UNIT 7
+══════════════════════════════════════ -->
+<div class="unit" id="unit7">
+  <div class="unit-header blue">
+    <span class="unit-number">UNIT 7</span>
+    <span class="unit-title">Digital Electronics (Boolean Algebra)</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Basic Logic Laws</div>
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th>Law</th>
+          <th>Expression</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Identity</td><td>\(A+0=A\), &nbsp; \(A\cdot 1=A\)</td></tr>
+        <tr><td>Null</td><td>\(A+1=1\), &nbsp; \(A\cdot 0=0\)</td></tr>
+        <tr><td>Idempotent</td><td>\(A+A=A\), &nbsp; \(A\cdot A=A\)</td></tr>
+        <tr><td>Complement</td><td>\(A+\overline{A}=1\), &nbsp; \(A\cdot\overline{A}=0\)</td></tr>
+        <tr><td>Involution</td><td>\(\overline{\overline{A}}=A\)</td></tr>
+        <tr><td>Commutative</td><td>\(A+B=B+A\), &nbsp; \(A\cdot B=B\cdot A\)</td></tr>
+        <tr><td>Associative</td><td>\(A+(B+C)=(A+B)+C\)</td></tr>
+        <tr><td>Distributive</td><td>\(A\cdot(B+C)=AB+AC\)</td></tr>
+        <tr><td>Absorption</td><td>\(A+(A\cdot B)=A\), &nbsp; \(A\cdot(A+B)=A\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">De Morgan's Theorems</div>
+    <div class="formula-list">
+
+      <div class="formula-item">
+        <div class="formula-label">De Morgan's First Law</div>
+        <div class="formula-math">
+          \(\overline{A\cdot B} = \overline{A} + \overline{B}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">De Morgan's Second Law</div>
+        <div class="formula-math">
+          \(\overline{A + B} = \overline{A}\cdot\overline{B}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">XOR &amp; XNOR</div>
+    <div class="formula-list">
+
+      <div class="formula-item">
+        <div class="formula-label">XOR (Exclusive OR)</div>
+        <div class="formula-math">
+          \(A \oplus B = A\overline{B} + \overline{A}B\)
+        </div>
+      </div>
+
+      <div class="formula-item">
+        <div class="formula-label">XNOR (Exclusive NOR)</div>
+        <div class="formula-math">
+          \(A \odot B = \overline{A \oplus B} = AB + \overline{A}\,\overline{B}\)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit7 -->
+
+
+<!-- ══════════════════════════════════════
+     QUICK REFERENCE
+══════════════════════════════════════ -->
+<div class="unit" id="quickref">
+  <div class="unit-header" style="background:linear-gradient(90deg,#4a148c,#7b1fa2);">
+    <span class="unit-number" style="background:#e65100;">★</span>
+    <span class="unit-title">Quick Reference Card – Exam Ready</span>
+  </div>
+  <div class="section">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Key Formula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="topic-cell">Source Conv.</td>
+          <td>\(I = V/R\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">MMF</td>
+          <td>\(NI\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Reluctance</td>
+          <td>\(NI/\phi\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Flux Density</td>
+          <td>\(\phi/A\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Faraday</td>
+          <td>\(e = N\,d\phi/dt\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">\(X_L\)</td>
+          <td>\(2\pi fL\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">\(X_C\)</td>
+          <td>\(1/(2\pi fC)\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">\(Z\)</td>
+          <td>\(\sqrt{R^2+(X_L-X_C)^2}\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">\(I\)</td>
+          <td>\(V/Z\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">PF</td>
+          <td>\(R/Z = \cos\phi\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">\(P\)</td>
+          <td>\(VI\cos\phi = I^2R\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Transformer \(K\)</td>
+          <td>\(V_2/V_1 = N_2/N_1 = I_1/I_2\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Transformer EMF</td>
+          <td>\(4.44\,f\phi_m N\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">\(\beta\)</td>
+          <td>\(I_C/I_B\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Inv. Op-Amp</td>
+          <td>\(-R_f/R_{in}\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">Non-Inv. Op-Amp</td>
+          <td>\(1 + R_f/R_{in}\)</td>
+        </tr>
+        <tr>
+          <td class="topic-cell">De Morgan</td>
+          <td>\(\overline{AB}=\overline{A}+\overline{B}\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  ⚡ FEEE (Fundamentals of Electrical &amp; Electronics Engineering)<br>
+  All Units – Complete Formula Sheet ✅
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
 </body>
 </html>

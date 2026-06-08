@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Engineering Mechanics – Formula Sheet</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary:    #b71c1c;
+      --secondary:  #c62828;
+      --accent:     #ffebee;
+      --card:       #ffffff;
+      --text:       #1a1a1a;
+      --subtext:    #555555;
+      --border:     #ffcdd2;
+      --highlight:  #e65100;
+      --green:      #1b5e20;
+      --blue:       #0d47a1;
+      --tag-bg:     #fff8e1;
+      --tag-color:  #bf360c;
+      --radius:     12px;
+      --shadow:     0 2px 12px rgba(0,0,0,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fdf3f3;
+      color: var(--text);
+      padding-bottom: 50px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #7f0000, #c62828);
+      color: #fff;
+      padding: 22px 16px 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+    }
+    header h1 { font-size: 1.18rem; letter-spacing: 0.3px; }
+    header p  { font-size: 0.76rem; opacity: 0.88; margin-top: 4px; }
+
+    /* ── QUICK NAV ── */
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: var(--secondary);
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 0 0 auto;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.30);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: 0.70rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.32); }
+
+    /* ── GROUP BANNER ── */
+    .group-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 12px 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+    }
+    .group-banner.statics   { background:#b71c1c; color:#fff; }
+    .group-banner.centroid  { background:#1b5e20; color:#fff; }
+    .group-banner.dynamics  { background:#0d47a1; color:#fff; }
+    .group-icon { font-size: 1.1rem; }
+
+    /* ── MAIN ── */
+    main { padding: 0 12px; max-width: 900px; margin: 0 auto; }
+
+    /* ── UNIT CARD ── */
+    .unit {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .unit-header {
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .unit-header.red    { background: linear-gradient(90deg,#b71c1c,#e53935); }
+    .unit-header.green  { background: linear-gradient(90deg,#1b5e20,#388e3c); }
+    .unit-header.blue   { background: linear-gradient(90deg,#0d47a1,#1976d2); }
+
+    .unit-number {
+      background: var(--highlight);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.71rem;
+      border-radius: 6px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .unit-title { font-size: 0.93rem; font-weight: 600; }
+
+    /* ── SECTION ── */
+    .section { padding: 13px 13px 8px; border-bottom: 1px solid var(--border); }
+    .section:last-child { border-bottom: none; }
+    .section-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title::before {
+      content:'';
+      width:4px; height:15px;
+      background: var(--highlight);
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .section-title.red   { color: var(--primary);  }
+    .section-title.green { color: var(--green);    }
+    .section-title.blue  { color: var(--blue);     }
+
+    /* ── FORMULA ITEMS ── */
+    .formula-list { display:flex; flex-direction:column; gap:8px; margin-bottom:6px; }
+
+    .formula-item {
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .fi-red   { background:var(--accent);  border:1px solid var(--border);  border-left:4px solid var(--primary); }
+    .fi-green { background:#e8f5e9;        border:1px solid #c8e6c9;        border-left:4px solid var(--green);   }
+    .fi-blue  { background:#e3f2fd;        border:1px solid #bbdefb;        border-left:4px solid var(--blue);    }
+    .fi-amber { background:#fff8e1;        border:1px solid #ffe082;        border-left:4px solid #f57f17;        }
+
+    .formula-label {
+      font-size: 0.70rem;
+      color: var(--subtext);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .formula-math { font-size: 0.93rem; overflow-x: auto; }
+    .formula-note {
+      font-size: 0.68rem;
+      color: #666;
+      margin-top: 5px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .tag {
+      display:inline-block;
+      background:var(--tag-bg);
+      color:var(--tag-color);
+      font-size:0.63rem;
+      font-weight:600;
+      border-radius:10px;
+      padding:2px 8px;
+      margin-top:5px;
+    }
+
+    /* ── NOTE BOX ── */
+    .note-box {
+      background:#fff8e1;
+      border:1px solid #ffe082;
+      border-left:4px solid #f57f17;
+      border-radius:8px;
+      padding:9px 12px;
+      font-size:0.78rem;
+      line-height:1.7;
+      margin-bottom:8px;
+    }
+    .note-box strong { color:#e65100; }
+
+    /* ── GENERIC TABLE ── */
+    .gen-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.75rem;
+      margin:6px 0 4px;
+    }
+    .gen-table th {
+      padding:8px 10px;
+      text-align:left;
+      color:#fff;
+    }
+    .gen-table th.red   { background: var(--primary);  }
+    .gen-table th.green { background: var(--green);    }
+    .gen-table th.blue  { background: var(--blue);     }
+    .gen-table th.amber { background: #e65100;         }
+    .gen-table td {
+      padding:7px 10px;
+      border-bottom:1px solid #eee;
+      vertical-align:top;
+    }
+    .gen-table tr:nth-child(even) td { background:#f9f9f9; }
+    .gen-table tr:last-child td      { border-bottom:none; }
+
+    /* ── CENTROID TABLE ── */
+    .cent-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.73rem;
+      margin:6px 0 4px;
+    }
+    .cent-table th {
+      background: var(--green);
+      color:#fff;
+      padding:8px 9px;
+      text-align:left;
+    }
+    .cent-table td {
+      padding:7px 9px;
+      border-bottom:1px solid #c8e6c9;
+      vertical-align:top;
+    }
+    .cent-table tr:nth-child(even) td { background:#f1f8f1; }
+    .cent-table tr:last-child td      { border-bottom:none; }
+    .shape-cell { font-weight:700; color:var(--green); }
+
+    /* ── MACHINE TABLE ── */
+    .mach-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.73rem;
+      margin:6px 0 4px;
+    }
+    .mach-table th {
+      background: var(--green);
+      color:#fff;
+      padding:8px 10px;
+      text-align:left;
+    }
+    .mach-table td {
+      padding:8px 10px;
+      border-bottom:1px solid #c8e6c9;
+      vertical-align:top;
+    }
+    .mach-table tr:nth-child(even) td { background:#f1f8f1; }
+    .mach-table tr:last-child td      { border-bottom:none; }
+
+    /* ── QUICK REF TABLE ── */
+    .ref-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.75rem;
+      margin:6px 0;
+    }
+    .ref-table th {
+      background: var(--highlight);
+      color:#fff;
+      padding:8px 10px;
+      text-align:left;
+    }
+    .ref-table td {
+      padding:7px 10px;
+      border-bottom:1px solid #ffe0b2;
+      vertical-align:top;
+    }
+    .ref-table tr:nth-child(even) td { background:#fff3e0; }
+    .ref-table tr:last-child td      { border-bottom:none; }
+    .ref-table .q-cell { font-weight:700; color:#4a148c; }
+
+    /* ── EXAM TIPS ── */
+    .tip-box {
+      background: linear-gradient(135deg,#e8f5e9,#f1f8e9);
+      border:1px solid #a5d6a7;
+      border-left:5px solid #2e7d32;
+      border-radius:10px;
+      padding:13px 14px;
+      margin-bottom:18px;
+    }
+    .tip-box h3 {
+      font-size:0.82rem;
+      color:#1b5e20;
+      margin-bottom:8px;
+    }
+    .tip-box ul {
+      padding-left:16px;
+      font-size:0.76rem;
+      line-height:1.9;
+      color:#2e7d32;
+    }
+
+    /* ── SCROLL TOP ── */
+    .top-btn {
+      position:fixed;
+      bottom:20px; right:16px;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:50%;
+      width:42px; height:42px;
+      font-size:1.2rem;
+      cursor:pointer;
+      box-shadow:0 3px 10px rgba(0,0,0,0.25);
+      z-index:200;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align:center;
+      font-size:0.70rem;
+      color:#888;
+      padding:18px 14px 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>⚙️ Engineering Mechanics – Formula Sheet</h1>
+  <p>2nd Semester | WBSCTVESD Syllabus | All Groups &amp; Units</p>
+</header>
+
+<!-- QUICK NAV -->
+<nav class="nav-scroll">
+  <a class="nav-btn" href="#grpA">Group A: Statics</a>
+  <a class="nav-btn" href="#unit1">Force System</a>
+  <a class="nav-btn" href="#unit2">Moments</a>
+  <a class="nav-btn" href="#unit3">Equilibrium</a>
+  <a class="nav-btn" href="#unit4">Friction</a>
+  <a class="nav-btn" href="#grpB">Group B</a>
+  <a class="nav-btn" href="#unit5">Centroid</a>
+  <a class="nav-btn" href="#unit6">Machines</a>
+  <a class="nav-btn" href="#grpC">Group C: Dynamics</a>
+  <a class="nav-btn" href="#rectilinear">Rectilinear</a>
+  <a class="nav-btn" href="#circular">Circular</a>
+  <a class="nav-btn" href="#wpe">Work &amp; Energy</a>
+  <a class="nav-btn" href="#units">SI Units</a>
+  <a class="nav-btn" href="#tips">Exam Tips</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     GROUP A – STATICS
+══════════════════════════════════════ -->
+<div class="group-banner statics" id="grpA">
+  <span class="group-icon">🔩</span>
+  GROUP A – STATICS
+</div>
+
+<!-- ── UNIT 1 ── -->
+<div class="unit" id="unit1">
+  <div class="unit-header red">
+    <span class="unit-number">UNIT 1</span>
+    <span class="unit-title">Basics of Mechanics &amp; Force System</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Force Resultant – Parallelogram Law</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Resultant of Two Forces</div>
+        <div class="formula-math">
+          \( R = \sqrt{P^2 + Q^2 + 2PQ\cos\theta} \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Direction of Resultant (angle with force P)</div>
+        <div class="formula-math">
+          \( \tan\alpha = \dfrac{Q\sin\theta}{P + Q\cos\theta} \)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Coplanar Concurrent Forces – Resolution Method</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Components of a Force</div>
+        <div class="formula-math">
+          \( F_x = F\cos\theta, \quad F_y = F\sin\theta \)
+        </div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Resultant Magnitude</div>
+        <div class="formula-math">
+          \( R = \sqrt{(\Sigma F_x)^2 + (\Sigma F_y)^2} \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Direction of Resultant</div>
+        <div class="formula-math">
+          \( \theta = \tan^{-1}\!\left(\dfrac{\Sigma F_y}{\Sigma F_x}\right) \)
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note-box">
+      <strong>Equilibrium Condition (Concurrent Forces):</strong><br>
+      \(\Sigma F_x = 0\) &nbsp;&amp;&amp;&nbsp; \(\Sigma F_y = 0\)
+    </div>
+  </div>
+</div><!-- /unit1 -->
+
+
+<!-- ── UNIT 2 ── -->
+<div class="unit" id="unit2">
+  <div class="unit-header red">
+    <span class="unit-number">UNIT 2</span>
+    <span class="unit-title">Moments and Couples</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Moment &amp; Couple Formulas</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Moment of a Force about a Point</div>
+        <div class="formula-math">\( M = F \times d \)</div>
+        <div class="formula-note">Unit: N·m &nbsp;|&nbsp; d = perpendicular distance</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Rotational Equilibrium Condition</div>
+        <div class="formula-math">\( \Sigma M = 0 \)</div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Moment of a Couple</div>
+        <div class="formula-math">\( C = F \times d \)</div>
+        <div class="formula-note">d = perpendicular distance between the two equal &amp; opposite forces</div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Varignon's Theorem</div>
+        <div class="formula-math">
+          \( M_R = \Sigma M_i \)
+        </div>
+        <div class="formula-note">Moment of resultant = Algebraic sum of moments of all component forces</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Force Replacement by Parallel Force + Couple</div>
+        <div class="formula-math">
+          \( F_{\text{replace}} = F, \quad M_{\text{replace}} = F \times d \)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit2 -->
+
+
+<!-- ── UNIT 3 ── -->
+<div class="unit" id="unit3">
+  <div class="unit-header red">
+    <span class="unit-number">UNIT 3</span>
+    <span class="unit-title">Conditions of Equilibrium</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Equilibrium Conditions</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Lami's Theorem (3 Concurrent Forces in Equilibrium)</div>
+        <div class="formula-math">
+          \( \dfrac{P}{\sin\alpha} = \dfrac{Q}{\sin\beta} = \dfrac{R}{\sin\gamma} \)
+        </div>
+        <div class="formula-note">α, β, γ = angles opposite to forces P, Q, R respectively</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Equilibrium of Non-Concurrent Forces</div>
+        <div class="formula-math">
+          \( \Sigma F_x = 0, \quad \Sigma F_y = 0, \quad \Sigma M = 0 \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Beam Reactions</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-amber">
+        <div class="formula-label">Point Load W at distance a from left support (span L)</div>
+        <div class="formula-math">
+          \( R_L = \dfrac{W(L-a)}{L}, \quad R_R = \dfrac{Wa}{L} \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-amber">
+        <div class="formula-label">UDL (w N/m) over Full Span</div>
+        <div class="formula-math">
+          \( R_L = R_R = \dfrac{wL}{2} \)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit3 -->
+
+
+<!-- ── UNIT 4 ── -->
+<div class="unit" id="unit4">
+  <div class="unit-header red">
+    <span class="unit-number">UNIT 4</span>
+    <span class="unit-title">Friction</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Basic Friction Formulas</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Limiting Friction (Static)</div>
+        <div class="formula-math">\( F = \mu R_N \)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Coefficient of Friction &amp; Angle of Friction</div>
+        <div class="formula-math">
+          \( \mu = \tan\phi \quad\Rightarrow\quad \phi = \tan^{-1}(\mu) \)
+        </div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Angle of Repose</div>
+        <div class="formula-math">
+          \( \theta_{\text{repose}} = \tan^{-1}(\mu) = \phi \)
+        </div>
+        <div class="formula-note">Angle of repose = Angle of friction</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Horizontal Plane – Inclined Pull (angle θ)</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Normal Reaction</div>
+        <div class="formula-math">\( R_N = W - P\sin\theta \)</div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Condition for Impending Motion</div>
+        <div class="formula-math">\( P\cos\theta = \mu R_N \)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Horizontal Plane – Push (angle θ downward)</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Normal Reaction (push increases normal force)</div>
+        <div class="formula-math">\( R_N = W + P\sin\theta \)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title red">Inclined Plane (inclination angle α)</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Normal Reaction</div>
+        <div class="formula-math">\( R_N = W\cos\alpha \)</div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Component of Weight Down the Plane</div>
+        <div class="formula-math">\( W_{\parallel} = W\sin\alpha \)</div>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Force for Impending Motion UP the Plane (P parallel to plane)</div>
+        <div class="formula-math">
+          \( P = W\sin\alpha + \mu W\cos\alpha \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-red">
+        <div class="formula-label">Force for Impending Motion DOWN the Plane (P applied up)</div>
+        <div class="formula-math">
+          \( P = W\sin\alpha - \mu W\cos\alpha \)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /unit4 -->
+
+
+<!-- ══════════════════════════════════════
+     GROUP B – CENTROID & LIFTING MACHINES
+══════════════════════════════════════ -->
+<div class="group-banner centroid" id="grpB">
+  <span class="group-icon">📏</span>
+  GROUP B – CENTROID &amp; LIFTING MACHINES
+</div>
+
+<!-- ── UNIT 5 ── -->
+<div class="unit" id="unit5">
+  <div class="unit-header green">
+    <span class="unit-number">UNIT 5</span>
+    <span class="unit-title">Centroid and Centre of Gravity</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title green">Standard Shape Centroids</div>
+    <table class="cent-table">
+      <thead>
+        <tr>
+          <th>Shape</th>
+          <th>Centroid Location</th>
+          <th>Area</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="shape-cell">Rectangle (b×h)</td>
+          <td>\(\bar{x}=b/2,\ \bar{y}=h/2\)</td>
+          <td>\(A=bh\)</td>
+        </tr>
+        <tr>
+          <td class="shape-cell">Triangle (base b, ht h)</td>
+          <td>\(\bar{y}=h/3\) from base<br><span style="font-size:0.65rem;color:#555;">(or 2h/3 from apex)</span></td>
+          <td>\(A=\tfrac{1}{2}bh\)</td>
+        </tr>
+        <tr>
+          <td class="shape-cell">Circle (radius R)</td>
+          <td>Centre: \(\bar{x}=R,\ \bar{y}=R\)</td>
+          <td>\(A=\pi R^2\)</td>
+        </tr>
+        <tr>
+          <td class="shape-cell">Semicircle (R)</td>
+          <td>\(\bar{y}=\dfrac{4R}{3\pi}\) from diameter</td>
+          <td>\(A=\tfrac{1}{2}\pi R^2\)</td>
+        </tr>
+        <tr>
+          <td class="shape-cell">Quadrant (R)</td>
+          <td>\(\bar{x}=\bar{y}=\dfrac{4R}{3\pi}\)</td>
+          <td>\(A=\tfrac{1}{4}\pi R^2\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:6px; font-size:0.68rem; color:#555; font-style:italic; padding:0 2px;">
+      ⭐ Memorise centroid of semicircle: \(\bar{y}=4R/3\pi\)
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title green">Composite Sections</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Centroid of Composite Body</div>
+        <div class="formula-math">
+          \(\bar{x} = \dfrac{\Sigma A_i\,\bar{x}_i}{\Sigma A_i}, \qquad \bar{y} = \dfrac{\Sigma A_i\,\bar{y}_i}{\Sigma A_i}\)
+        </div>
+        <div class="formula-note">For cut-out (hole), subtract its area and moment: use negative A</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title green">Centre of Gravity – Simple Solids</div>
+    <div class="note-box" style="background:#e8f5e9; border-color:#a5d6a7; border-left-color:#2e7d32;">
+      <strong style="color:#1b5e20;">Cube / Cuboid:</strong> At geometric centre.<br>
+      <strong style="color:#1b5e20;">Cylinder:</strong> At mid-height on axis.<br>
+      <strong style="color:#1b5e20;">Sphere:</strong> At the centre.
+    </div>
+  </div>
+</div><!-- /unit5 -->
+
+
+<!-- ── UNIT 6 ── -->
+<div class="unit" id="unit6">
+  <div class="unit-header green">
+    <span class="unit-number">UNIT 6</span>
+    <span class="unit-title">Simple Lifting Machines</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title green">Core Machine Formulas</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Mechanical Advantage (MA)</div>
+        <div class="formula-math">
+          \(\text{MA} = \dfrac{\text{Load }(W)}{\text{Effort }(P)}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Velocity Ratio (VR)</div>
+        <div class="formula-math">
+          \(\text{VR} = \dfrac{\text{Distance moved by Effort}}{\text{Distance moved by Load}}\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Efficiency (η)</div>
+        <div class="formula-math">
+          \(\eta = \dfrac{\text{MA}}{\text{VR}} \times 100\%\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Law of Machine (Effort vs Load)</div>
+        <div class="formula-math">\(P = mW + C\)</div>
+        <div class="formula-note">m = machine constant, C = frictional effort (y-intercept)</div>
+      </div>
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Maximum Mechanical Advantage</div>
+        <div class="formula-math">\(\text{MA}_{max} = \dfrac{1}{m}\)</div>
+      </div>
+
+      <div class="formula-item fi-green">
+        <div class="formula-label">Maximum Efficiency</div>
+        <div class="formula-math">\(\eta_{max} = \dfrac{1}{m \times \text{VR}}\)</div>
+      </div>
+
+      <div class="formula-item fi-amber">
+        <div class="formula-label">Reversibility Condition</div>
+        <div class="formula-math">
+          Reversible: \(\eta > 50\%\)<br><br>
+          Self-locking: \(\eta \leq 50\%\)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title green">Velocity Ratios of Standard Machines</div>
+    <table class="mach-table">
+      <thead>
+        <tr>
+          <th>Machine</th>
+          <th>VR Formula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Simple Axle &amp; Wheel</strong></td>
+          <td>\(\text{VR}=\dfrac{R}{r}\)<br><span style="font-size:0.65rem;color:#555;">R=wheel radius, r=axle radius</span></td>
+        </tr>
+        <tr>
+          <td><strong>Differential Axle &amp; Wheel</strong></td>
+          <td>\(\text{VR}=\dfrac{2R}{r_1-r_2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Worm &amp; Worm Wheel</strong></td>
+          <td>\(\text{VR}=\dfrac{\text{Teeth on worm wheel}}{\text{Starts of worm}}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Single Purchase Crab</strong></td>
+          <td>\(\text{VR}=\dfrac{L \times T_1}{r \times T_2}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Double Purchase Crab</strong></td>
+          <td>\(\text{VR}=\dfrac{L \times T_1 \times T_3}{r \times T_2 \times T_4}\)</td>
+        </tr>
+        <tr>
+          <td><strong>Simple Screw Jack</strong></td>
+          <td>\(\text{VR}=\dfrac{2\pi l}{p}\)<br><span style="font-size:0.65rem;color:#555;">l=lever length, p=pitch</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pulley Block (n pulleys)</strong></td>
+          <td>\(\text{VR}=n\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div><!-- /unit6 -->
+
+
+<!-- ══════════════════════════════════════
+     GROUP C – DYNAMICS
+══════════════════════════════════════ -->
+<div class="group-banner dynamics" id="grpC">
+  <span class="group-icon">🚀</span>
+  GROUP C – DYNAMICS (Motion, Work, Power, Energy)
+</div>
+
+<!-- ── RECTILINEAR MOTION ── -->
+<div class="unit" id="rectilinear">
+  <div class="unit-header blue">
+    <span class="unit-number">UNIT 7</span>
+    <span class="unit-title">Rectilinear Motion (Constant Acceleration)</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title blue">Equations of Motion</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Velocity after time t</div>
+        <div class="formula-math">\( v = u + at \)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Distance Travelled</div>
+        <div class="formula-math">
+          \( s = ut + \dfrac{1}{2}at^2 \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Velocity-Displacement Relation</div>
+        <div class="formula-math">\( v^2 = u^2 + 2as \)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Average Velocity × Time</div>
+        <div class="formula-math">
+          \( s = \dfrac{u+v}{2} \cdot t \)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title blue">Newton's Laws &amp; Momentum</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Newton's 2nd Law</div>
+        <div class="formula-math">\( F = ma \)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Momentum &amp; Impulse</div>
+        <div class="formula-math">
+          Momentum \(= mv\)<br><br>
+          Impulse \(= F\cdot\Delta t = \Delta(mv)\)
+        </div>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Conservation of Momentum</div>
+        <div class="formula-math">
+          \( m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2 \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /rectilinear -->
+
+
+<!-- ── CIRCULAR MOTION ── -->
+<div class="unit" id="circular">
+  <div class="unit-header blue">
+    <span class="unit-number">UNIT 8</span>
+    <span class="unit-title">Curvilinear / Circular Motion</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title blue">Angular Quantities</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Angular Velocity</div>
+        <div class="formula-math">\( \omega = \dfrac{d\theta}{dt} \quad \text{(rad/s)} \)</div>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Angular Acceleration</div>
+        <div class="formula-math">\( \alpha = \dfrac{d\omega}{dt} \quad \text{(rad/s}^2\text{)} \)</div>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Linear Velocity from Angular</div>
+        <div class="formula-math">\( v = r\omega \)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Tangential Acceleration</div>
+        <div class="formula-math">\( a_t = r\alpha \)</div>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Centripetal (Radial) Acceleration</div>
+        <div class="formula-math">
+          \( a_c = \dfrac{v^2}{r} = r\omega^2 \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Centripetal Force</div>
+        <div class="formula-math">
+          \( F_c = m\dfrac{v^2}{r} = mr\omega^2 \)
+        </div>
+        <div class="formula-note">Centrifugal force is equal &amp; opposite (reaction force)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /circular -->
+
+
+<!-- ── WORK, POWER, ENERGY ── -->
+<div class="unit" id="wpe">
+  <div class="unit-header blue">
+    <span class="unit-number">UNIT 9</span>
+    <span class="unit-title">Work, Power &amp; Energy</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title blue">Work, Power &amp; Energy Formulas</div>
+    <div class="formula-list">
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Work Done by Constant Force</div>
+        <div class="formula-math">\( W = F \cdot s \cdot \cos\theta \quad \text{(Joules)} \)</div>
+        <div class="formula-note">θ = angle between force and displacement</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Work-Energy Theorem</div>
+        <div class="formula-math">
+          \( \text{Work done} = \text{Change in Kinetic Energy} \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Power</div>
+        <div class="formula-math">
+          \( P = \dfrac{W}{t} = F \cdot v \quad \text{(Watts)} \)
+        </div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Kinetic Energy</div>
+        <div class="formula-math">\( KE = \dfrac{1}{2}mv^2 \)</div>
+        <span class="tag">⭐ Important</span>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Potential Energy (Gravitational)</div>
+        <div class="formula-math">\( PE = mgh \)</div>
+      </div>
+
+      <div class="formula-item fi-blue">
+        <div class="formula-label">Conservation of Mechanical Energy</div>
+        <div class="formula-math">
+          \( \text{Mechanical Energy} = KE + PE = \text{constant} \)
+        </div>
+        <div class="formula-note">Valid for conservative (frictionless) systems</div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /wpe -->
+
+
+<!-- ══════════════════════════════════════
+     SI UNITS QUICK REF
+══════════════════════════════════════ -->
+<div class="unit" id="units">
+  <div class="unit-header" style="background:linear-gradient(90deg,#4a148c,#7b1fa2);">
+    <span class="unit-number" style="background:#e65100;">REF</span>
+    <span class="unit-title">Quick Reference – SI Units</span>
+  </div>
+  <div class="section">
+    <table class="gen-table">
+      <thead>
+        <tr>
+          <th class="amber">Quantity</th>
+          <th class="amber">SI Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Force</td><td>Newton (N)</td></tr>
+        <tr><td>Moment, Work, Energy</td><td>Joule (J) = N·m</td></tr>
+        <tr><td>Power</td><td>Watt (W) = J/s</td></tr>
+        <tr><td>Mass</td><td>kilogram (kg)</td></tr>
+        <tr><td>Distance / Displacement</td><td>metre (m)</td></tr>
+        <tr><td>Time</td><td>second (s)</td></tr>
+        <tr><td>Velocity</td><td>m/s</td></tr>
+        <tr><td>Acceleration</td><td>m/s²</td></tr>
+        <tr><td>Angular Velocity</td><td>rad/s</td></tr>
+        <tr><td>Frequency</td><td>Hz (s⁻¹)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     EXAM TIPS
+══════════════════════════════════════ -->
+<div class="tip-box" id="tips">
+  <h3>📌 Exam Tips &amp; Strategy</h3>
+  <ul>
+    <li>Always write the formula <strong>first</strong>, then substitute values with units.</li>
+    <li>For equilibrium, draw <strong>Free Body Diagram (FBD)</strong> and state
+        \(\Sigma F_x=0,\;\Sigma F_y=0,\;\Sigma M=0\).</li>
+    <li>For friction, <strong>decide direction of impending motion first</strong> before writing
+        friction force.</li>
+    <li>For composite centroid, tabulate \(A_i\), \(\bar{x}_i\), \(A_i\bar{x}_i\) neatly.</li>
+    <li>For lifting machines, remember: <strong>MA × VR × η</strong> triangle.</li>
+    <li>For dynamics: label u, v, a, s, t clearly before using equations of motion.</li>
+    <li>Lami's theorem is valid <strong>only for 3 concurrent coplanar forces</strong> in equilibrium.</li>
+  </ul>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  ⚙️ Engineering Mechanics (E.Mech) &nbsp;|&nbsp; 2nd Semester | WBSCTVESD Syllabus<br>
+  Groups A, B &amp; C – All Units Covered ✅
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+</body>
+</html>
