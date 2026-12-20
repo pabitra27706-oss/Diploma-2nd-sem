@@ -611,6 +611,8 @@ function openContent(subject, typeKey, typeData, item) {
 // SCREEN MANAGEMENT
 // ============================================
 function showScreen(num) {
+    const prevScreen = appState.currentScreen;
+
     // Deactivate all
     screen1.classList.remove('active');
     screen2.classList.remove('active');
@@ -618,9 +620,27 @@ function showScreen(num) {
 
     appState.currentScreen = num;
 
+    // Animation hooks: direction & screen indicator (CSS transform-only)
+    if (prevScreen !== num) {
+        appContainer.dataset.dir = num > prevScreen ? 'forward' : 'back';
+    } else {
+        delete appContainer.dataset.dir;
+    }
+    appContainer.dataset.screen = String(num);
+
     // Activate target
     const target = $(`screen${num}`);
     target.classList.add('active');
+
+    // Trigger scroll reveal observer for active screen cards
+    const revealSelectors = {
+        1: '.subject-card',
+        2: '.type-card',
+        3: '.content-item'
+    };
+    if (revealSelectors[num]) {
+        requestAnimationFrame(() => observeRevealItems(target, revealSelectors[num]));
+    }
 
     // Update all UI elements
     updateProgress(num);
@@ -872,6 +892,79 @@ document.addEventListener('touchend', e => {
         }
     }
 }, { passive: true });
+
+// ============================================
+// ANIMATION TRIGGERS (IntersectionObserver)
+// ============================================
+const MAX_STAGGER_MS = 400;
+const STAGGER_STEP_MS = 60;
+let activeRevealObserver = null;
+
+function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function settleRevealItem(el) {
+    if (el.classList.contains('is-settled')) return;
+    el.classList.remove('is-visible');
+    el.classList.add('is-settled');
+    el.style.removeProperty('--reveal-delay');
+}
+
+function observeRevealItems(root, selector) {
+    if (!root) return;
+
+    if (activeRevealObserver) {
+        activeRevealObserver.disconnect();
+        activeRevealObserver = null;
+    }
+
+    const items = Array.from(root.querySelectorAll(selector));
+    if (!items.length) return;
+
+    const pending = items.filter(el => !el.classList.contains('is-settled'));
+    if (!pending.length) return;
+
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+        pending.forEach(el => {
+            el.classList.remove('reveal-item', 'is-visible');
+            el.classList.add('is-settled');
+        });
+        return;
+    }
+
+    pending.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+            el.classList.add('reveal-item');
+        }
+    });
+
+    activeRevealObserver = new IntersectionObserver((entries, observer) => {
+        const visibleEntries = entries.filter(entry => entry.isIntersecting);
+        if (!visibleEntries.length) return;
+
+        visibleEntries.forEach((entry, idx) => {
+            const el = entry.target;
+            const delay = Math.min(idx * STAGGER_STEP_MS, MAX_STAGGER_MS);
+            el.style.setProperty('--reveal-delay', `${delay}ms`);
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+
+            el.addEventListener('animationend', () => settleRevealItem(el), { once: true });
+            setTimeout(() => settleRevealItem(el), delay + 340);
+        });
+    }, {
+        root: null,
+        rootMargin: '0px 0px -16px 0px',
+        threshold: 0.08
+    });
+
+    pending.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+            activeRevealObserver.observe(el);
+        }
+    });
+}
 
 // ============================================
 // CLEANUP ON PAGE LEAVE
