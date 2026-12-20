@@ -40,6 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSubjects();
     renderMorePanel();
     checkReturnState();
+
+    // Motion: arm reveal for static markup (quick links)
+    initReveal(document.querySelector('.quick-links'));
 });
 
 // ============================================
@@ -356,14 +359,14 @@ function startApp() {
     };
 
     welcomeScreen.style.opacity = '0';
-    welcomeScreen.style.transition = 'opacity 0.5s ease';
+    welcomeScreen.style.transition = 'opacity 250ms cubic-bezier(0.22, 1, 0.36, 1)';
 
     setTimeout(() => {
         welcomeScreen.style.display = 'none';
         appContainer.style.display = 'flex';
         requestAnimationFrame(() => {
             appContainer.style.opacity = '1';
-            appContainer.style.transition = 'opacity 0.4s ease';
+            appContainer.style.transition = 'opacity 200ms cubic-bezier(0.22, 1, 0.36, 1)';
         });
 
         // Refresh home screen data
@@ -372,7 +375,7 @@ function startApp() {
         updateContinueBanner();
 
         showScreen(1);
-    }, 500);
+    }, 250);
 }
 
 // ============================================
@@ -423,6 +426,8 @@ function renderSubjects() {
         card.addEventListener('click', () => selectSubject(subject));
         grid.appendChild(card);
     });
+
+    initReveal(grid);
 }
 
 // ============================================
@@ -485,6 +490,8 @@ function renderPracticeOptions(subject) {
         });
         grid.appendChild(card);
     });
+
+    initReveal(grid);
 }
 
 // ============================================
@@ -530,6 +537,8 @@ function renderContentTypes(subject) {
         card.addEventListener('click', () => selectType(subject, key, typeData));
         grid.appendChild(card);
     });
+
+    initReveal(grid);
 }
 
 // ============================================
@@ -589,6 +598,8 @@ function renderContentItems(subject, typeKey, typeData) {
         div.addEventListener('click', () => openContent(subject, typeKey, typeData, item));
         list.appendChild(div);
     });
+
+    initReveal(list);
 }
 
 // ============================================
@@ -634,7 +645,8 @@ function showScreen(num) {
 }
 
 function updateProgress(num) {
-    progressFill.style.width = `${(num / 3) * 100}%`;
+    // Animated with transform (never `width`) so it stays on the compositor.
+    progressFill.style.transform = `scaleX(${num / 3})`;
 }
 
 function updateHeader(num) {
@@ -740,16 +752,16 @@ function goHome() {
     clearState();
 
     appContainer.style.opacity = '0';
-    appContainer.style.transition = 'opacity 0.4s ease';
+    appContainer.style.transition = 'opacity 200ms cubic-bezier(0.22, 1, 0.36, 1)';
 
     setTimeout(() => {
         appContainer.style.display = 'none';
         welcomeScreen.style.display = 'flex';
         requestAnimationFrame(() => {
             welcomeScreen.style.opacity = '1';
-            welcomeScreen.style.transition = 'opacity 0.5s ease';
+            welcomeScreen.style.transition = 'opacity 250ms cubic-bezier(0.22, 1, 0.36, 1)';
         });
-    }, 400);
+    }, 200);
 }
 
 // ============================================
@@ -872,6 +884,89 @@ document.addEventListener('touchend', e => {
         }
     }
 }, { passive: true });
+
+// ============================================
+// MOTION / ANIMATION TRIGGERS
+// Presentation only - no navigation or state logic here.
+// Cards fade+rise once when they scroll into view. The stagger step is
+// 45ms per item and the accumulated delay is capped at 180ms, so the
+// whole cascade starts within 180ms and settles by ~460ms
+// (well inside the 400ms delay budget).
+// ============================================
+const REVEAL_SELECTOR = '.subject-card, .type-card, .content-item, .quick-link-item';
+const REVEAL_STEP_MS = 45;
+const REVEAL_MAX_DELAY_MS = 180;
+const reducedMotionQuery = (typeof window.matchMedia === 'function')
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false, addEventListener: null };
+
+const revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' })
+    : null;
+
+function initReveal(scope) {
+    const root = scope || document;
+    const items = root.querySelectorAll(REVEAL_SELECTOR);
+
+    items.forEach((el, index) => {
+        if (el.dataset.revealBound === '1') return;
+        el.dataset.revealBound = '1';
+
+        // Reduced motion or no IntersectionObserver: leave it visible, no animation.
+        if (reducedMotionQuery.matches || !revealObserver) return;
+
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', `${Math.min(index * REVEAL_STEP_MS, REVEAL_MAX_DELAY_MS)}ms`);
+
+        // Hand the element back to its normal styles the moment it settles,
+        // so no transform is left behind to fight :active / :hover.
+        el.addEventListener('animationend', function onRevealEnd(event) {
+            if (event.animationName !== 'revealUp') return;
+            el.classList.remove('reveal', 'is-visible');
+            el.style.removeProperty('--reveal-delay');
+        }, { once: true });
+
+        revealObserver.observe(el);
+    });
+
+    scheduleRevealSafetyNet();
+}
+
+// Belt-and-braces: if an observer callback never arrives (some embedded
+// WebViews swallow them), anything sitting in the viewport is simply shown.
+let revealSafetyTimer = null;
+function scheduleRevealSafetyNet() {
+    if (!revealObserver) return;
+    clearTimeout(revealSafetyTimer);
+    revealSafetyTimer = setTimeout(() => {
+        revealSafetyTimer = null;
+        document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const inViewport = rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+            if (!inViewport) return;
+            revealObserver.unobserve(el);
+            el.style.removeProperty('--reveal-delay');
+            el.classList.remove('reveal');
+        });
+    }, 1200);
+}
+
+// Users who switch reduced motion on mid-session get everything revealed.
+if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', event => {
+        if (!event.matches) return;
+        document.querySelectorAll('.reveal').forEach(el => {
+            el.classList.remove('reveal', 'is-visible');
+            el.style.removeProperty('--reveal-delay');
+        });
+    });
+}
 
 // ============================================
 // CLEANUP ON PAGE LEAVE
